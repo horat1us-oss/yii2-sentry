@@ -24,7 +24,7 @@ class SentryTargetTest extends TestCase
     /** @var array test messages */
     protected $messages = [
         ['test', Logger::LEVEL_INFO, 'test', 1481513561.197593, []],
-        ['test 2', Logger::LEVEL_INFO, 'test 2', 1481513572.867054, []]
+        ['test 2', Logger::LEVEL_INFO, 'test 2', 1481513572.867054, []],
     ];
 
     /**
@@ -80,7 +80,7 @@ class SentryTargetTest extends TestCase
                 function (
                     Event $event,
                     ?EventHint $hint = null,
-                    ?Scope $scope = null
+                    ?Scope $scope = null,
                 ) use (
                     $logData,
                     &$messageWasSent
@@ -90,7 +90,7 @@ class SentryTargetTest extends TestCase
                     $this->assertSame($logData['message'], $event->getMessage());
 
                     return EventId::generate();
-                }
+                },
             );
 
         SentrySdk::getCurrentHub()->bindClient($client);
@@ -125,7 +125,7 @@ class SentryTargetTest extends TestCase
                 function (
                     Event $event,
                     ?EventHint $hint = null,
-                    ?Scope $scope = null
+                    ?Scope $scope = null,
                 ) use (
                     $expectedMessageText,
                     &$messageWasSent
@@ -134,7 +134,7 @@ class SentryTargetTest extends TestCase
                     $this->assertSame($expectedMessageText, $event->getMessage());
 
                     return EventId::generate();
-                }
+                },
             );
 
         SentrySdk::getCurrentHub()->bindClient($client);
@@ -244,7 +244,7 @@ class SentryTargetTest extends TestCase
      */
     protected function getMockCompatible($className)
     {
-        return method_exists($this, 'createMock') ?
-            self::createMock($className) : $this->getMock($className);
+        return method_exists($this, 'createMock')
+            ? self::createMock($className) : $this->getMock($className);
     }
 }
