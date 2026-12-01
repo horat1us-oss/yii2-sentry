@@ -13,9 +13,12 @@
     "sentry/sentry": "^4.10"
   },
   "require-dev": {
-    "friendsofphp/php-cs-fixer": "^3.95",
+    "codeception/codeception": "^5.3.5",
+    "codeception/module-asserts": "^3.0",
+    "codeception/module-yii2": "^1.1.10",
     "horat1us/yii2-asset-free": "^1.0.1",
-    "phpunit/phpunit": "^13.4"
+    "phpunit/phpunit": "^13.4",
+    "squizlabs/php_codesniffer": "^4.0"
   },
   "autoload": {
     "psr-4": {
@@ -29,10 +32,10 @@
     "asset-pattern-skip-version": "(-build|-patch)"
   },
   "scripts": {
-    "lint": "./vendor/bin/php-cs-fixer check --diff",
-    "fix": "./vendor/bin/php-cs-fixer fix",
-    "test": "./vendor/bin/phpunit",
-    "cover": "./vendor/bin/phpunit --coverage-clover=coverage.xml"
+    "test": "codecept run",
+    "e2e": "php tests/sentry-fill",
+    "lint": "./vendor/bin/phpcs --standard=PSR12 ./src ./tests",
+    "phpcbf": "./vendor/bin/phpcbf --standard=PSR12 ./src ./tests"
   },
   "config": {
     "sort-packages": true,

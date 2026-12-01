@@ -10,47 +10,28 @@ use ReflectionClass;
 use RuntimeException;
 use Sentry\SentrySdk;
 use Sentry\State\Scope;
-use PHPUnit\Framework\TestCase;
-use PHPUnit\Framework\Attributes\DataProvider;
+use Codeception\Test\Unit;
+use Codeception\Attribute\DataProvider;
 use Sentry\ClientInterface;
 use Horat1us\Yii\Sentry\SentryTarget;
-use Yii;
 
 /**
  * Unit-tests for SentryTarget
  */
-class SentryTargetTest extends TestCase
+class SentryTargetTest extends Unit
 {
     /** @var array test messages */
     protected $messages = [
         ['test', Logger::LEVEL_INFO, 'test', 1481513561.197593, []],
-        ['test 2', Logger::LEVEL_INFO, 'test 2', 1481513572.867054, []],
+        ['test 2', Logger::LEVEL_INFO, 'test 2', 1481513572.867054, []]
     ];
-
-    /**
-     * Creates the Yii application from tests/unit/config.php before each test
-     * (previously done by the Codeception Yii2 module, part "init").
-     */
-    protected function setUp(): void
-    {
-        parent::setUp();
-        Yii::$app = Yii::createObject(require __DIR__ . '/config.php');
-        Yii::setLogger(new Logger());
-    }
-
-    protected function tearDown(): void
-    {
-        Yii::$app = null;
-        Yii::setLogger(null);
-        parent::tearDown();
-    }
 
     /**
      * Testing method getContextMessage()
      * - returns empty string ''
      * @see SentryTarget::getContextMessage
      */
-    public function testGetContextMessage(): void
+    public function testGetContextMessage()
     {
         $class = new ReflectionClass(SentryTarget::className());
         $method = $class->getMethod('getContextMessage');
@@ -61,7 +42,7 @@ class SentryTargetTest extends TestCase
         $this->assertEmpty($result);
     }
 
-    public function testExceptionPassing(): void
+    public function testExceptionPassing()
     {
         $sentryTarget = $this->getConfiguredSentryTarget();
 
@@ -80,7 +61,7 @@ class SentryTargetTest extends TestCase
                 function (
                     Event $event,
                     ?EventHint $hint = null,
-                    ?Scope $scope = null,
+                    ?Scope $scope = null
                 ) use (
                     $logData,
                     &$messageWasSent
@@ -90,7 +71,7 @@ class SentryTargetTest extends TestCase
                     $this->assertSame($logData['message'], $event->getMessage());
 
                     return EventId::generate();
-                },
+                }
             );
 
         SentrySdk::getCurrentHub()->bindClient($client);
@@ -99,7 +80,7 @@ class SentryTargetTest extends TestCase
         $this->assertTrue($messageWasSent);
     }
 
-    public static function messageDataProvider(): iterable
+    public static function messageDataProvider()
     {
         $msg = 'A message';
 
@@ -113,7 +94,7 @@ class SentryTargetTest extends TestCase
     }
 
     #[DataProvider('messageDataProvider')]
-    public function testMessageConverting($expectedMessageText, $loggedMessage): void
+    public function testMessageConverting($expectedMessageText, $loggedMessage)
     {
         $sentryTarget = $this->getConfiguredSentryTarget();
         $messageWasSent = false;
@@ -125,7 +106,7 @@ class SentryTargetTest extends TestCase
                 function (
                     Event $event,
                     ?EventHint $hint = null,
-                    ?Scope $scope = null,
+                    ?Scope $scope = null
                 ) use (
                     $expectedMessageText,
                     &$messageWasSent
@@ -134,7 +115,7 @@ class SentryTargetTest extends TestCase
                     $this->assertSame($expectedMessageText, $event->getMessage());
 
                     return EventId::generate();
-                },
+                }
             );
 
         SentrySdk::getCurrentHub()->bindClient($client);
@@ -148,7 +129,7 @@ class SentryTargetTest extends TestCase
      * - returns level name for each logger level
      * @see SentryTarget::getLevelName
      */
-    public function testGetLevelName(): void
+    public function testGetLevelName()
     {
         //valid level names
         $levelNames = [
@@ -179,7 +160,7 @@ class SentryTargetTest extends TestCase
      * - creates Sentry object
      * @see SentryTarget::collect
      */
-    public function testCollect(): void
+    public function testCollect()
     {
         $sentryTarget = $this->getConfiguredSentryTarget();
 
@@ -194,7 +175,7 @@ class SentryTargetTest extends TestCase
      * - Sentry::capture is called on export()
      * @see SentryTarget::export
      */
-    public function testExport(): void
+    public function testExport()
     {
         $sentryTarget = $this->getConfiguredSentryTarget();
 
@@ -244,7 +225,7 @@ class SentryTargetTest extends TestCase
      */
     protected function getMockCompatible($className)
     {
-        return method_exists($this, 'createMock')
-            ? self::createMock($className) : $this->getMock($className);
+        return method_exists($this, 'createMock') ?
+            self::createMock($className) : $this->getMock($className);
     }
 }

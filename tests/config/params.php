@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'sentryDsn' => null,
+    'sentryDsn' => null
 ];

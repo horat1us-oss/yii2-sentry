@@ -1,14 +1,13 @@
 # [Sentry](https://sentry.io) logger for Yii2
 
-[![Latest Stable Version](https://poser.pugx.org/horat1us/yii2-sentry/version)](https://packagist.org/packages/horat1us/yii2-sentry)
-[![Total Downloads](https://poser.pugx.org/horat1us/yii2-sentry/downloads)](https://packagist.org/packages/horat1us/yii2-sentry)
-[![Test & Lint](https://github.com/horat1us-oss/yii2-sentry/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/horat1us-oss/yii2-sentry/actions/workflows/php.yml)
-[![codecov](https://codecov.io/gh/horat1us-oss/yii2-sentry/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us-oss/yii2-sentry)
+[![Latest Stable Version](https://poser.pugx.org/horat1us/yii2-sentry/v/stable)](https://packagist.org/packages/horat1us/yii2-sentry) 
+[![Total Downloads](https://poser.pugx.org/horat1us/yii2-sentry/downloads)](https://packagist.org/packages/horat1us/yii2-sentry) 
 [![License](https://poser.pugx.org/horat1us/yii2-sentry/license)](https://packagist.org/packages/horat1us/yii2-sentry)
+[![PHP Tests](https://github.com/Horat1us/yii2-sentry/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/Horat1us/yii2-sentry/actions/workflows/php.yml)
 
-This package started as a fork of [notamedia/yii2-sentry](https://github.com/notamedia/yii2-sentry)
-and is now maintained independently. It uses [sentry/sentry:^4](https://github.com/getsentry/sentry-php)
-instead of the old sentry/sdk:^3.
+This is fork of [notamedia/yii2-sentry](https://github.com/notamedia/yii2-sentry)
+with updated [Sentry](https://packagist.org/packages/sentry/sentry)
+library: using [sentry/sentry:^4.10](https://github.com/getsentry/sentry-php) package instead of old sentry/sdk:^3.0
 
 Compatibility: tested on PHP 8.4, PHP 8.5
 
